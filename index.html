@@ -80,13 +80,13 @@ h1{font:400 clamp(30px,4.6vw,46px)/1.05 'Lilita One',sans-serif;margin:0}
 .turn{margin:2px 0 0;font-weight:800;color:var(--muted);font-size:17px}
 .who{font:400 clamp(32px,5vw,54px)/1.05 'Lilita One',sans-serif;margin:2px 0 0;text-wrap:balance;overflow-wrap:anywhere}
 .tline{max-width:640px;margin:8px auto 0;font-weight:800;font-size:17px}
-.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:20px auto 6px;max-width:940px;min-height:76px;perspective:600px}
-.tile{flex:0 1 70px;min-width:34px;aspect-ratio:1/1.13;clip-path:var(--hex);background:var(--ink);padding:4px;container-type:inline-size}
+.tiles{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:clamp(2px,.6vw,6px);margin:20px auto 6px;max-width:940px;min-height:76px;perspective:600px}
+.tile{flex:0 1 70px;min-width:0;aspect-ratio:1/1.13;clip-path:var(--hex);background:var(--ink);padding:clamp(2px,.45vw,4px);container-type:inline-size}
 .tile b{display:grid;place-items:center;width:100%;height:100%;clip-path:var(--hex);background:#ffe27a;font:400 52cqi/1 'Lilita One',sans-serif;text-transform:uppercase;color:var(--ink)}
 .tile.q b{background:#fff1c2;color:var(--comb)}.tile.filled b{background:#fff}
 .tile.cursor b{animation:blink 1s steps(2) infinite}
 .tile.ok b{background:var(--mint);color:#fff}.tile.bad b{background:var(--red);color:#fff}
-.tile.gap{background:none;flex:0 1 22px;min-width:12px}
+.tile.gap{background:none;flex:0 1 22px;min-width:4px}
 .drop{animation:drop .55s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--i)*45ms)}
 .flip{animation:flip .5s ease-out both;animation-delay:calc(var(--i)*70ms)}
 .idle{animation:bob 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-200ms)}
@@ -171,7 +171,7 @@ kbd{font:800 13px Nunito,sans-serif;background:#fff;border:2px solid var(--ink);
 .rl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:14px;text-align:left;max-width:780px}
 .rl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;align-items:center;font-size:clamp(17px,2.1vw,23px);font-weight:700;line-height:1.35}
 .hx{width:40px;height:45px;clip-path:var(--hex);background:var(--c)}
-.shead{display:flex;align-items:center;gap:10px;width:100%}
+.shead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}
 .minis{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .mini{display:flex;align-items:center;gap:6px;font-weight:900;font-size:14px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 10px}
 .mini i{width:12px;height:13px;clip-path:var(--hex);background:var(--c)}
@@ -192,7 +192,7 @@ kbd{font:800 13px Nunito,sans-serif;background:#fff;border:2px solid var(--ink);
 .present .top,.present #sample,.present .livebar{display:none!important}
 .present .wrap{max-width:none;padding:0}
 .present .deck{margin:0;border:0;border-radius:0;box-shadow:none;min-height:100vh}
-@media(max-width:600px){.dbar .lbl{display:none}.bar{grid-template-columns:minmax(0,6em) minmax(0,1fr) auto}}
+@media(max-width:600px){.dbar .lbl,.prog{display:none}.dcount{flex:1}.dbar .btn.big{font-size:16px;min-height:48px;padding:0 18px}.bar{grid-template-columns:minmax(0,6em) minmax(0,1fr) auto}}
 </style>
   <div id="vSlides" hidden>
     <section class="deck" id="deck" aria-label="Game slides">
@@ -416,9 +416,9 @@ const COLORS=['#ff3d7f','#0fae7f','#3d6bff','#ff7a1a','#a64dff','#00a3c4','#d130
 const PACKS={
 easy:`millennium
 occurrence
-vacuum
+acquaintance
+privilege
 rhythm
-guarantee
 embarrass`,
 medium:`terracotta
 exaggerate
@@ -441,7 +441,7 @@ idiosyncrasy
 conscientious
 Worcestershire
 supersede`};
-const WV=4;
+const WV=5;
 const LVN={easy:1,medium:2,hard:3,vhard:4,'very hard':4,expert:4},LVL=['','Easy','Medium','Hard','Very hard'],PKEYS=['easy','medium','hard','vhard'];
 function est(w){const s=String(w).toLowerCase();let p=s.replace(/[^a-z]/g,'').length*.6;if(/(.)\1/.test(s))p+=1.2;p+=(s.match(/ough|eau|oeu|sch|ph|gh|ps|pn|rh|wr|kn|gn|ae|oe|ui|ie|ei|ou/g)||[]).length*1.1;if(/[ '\-]/.test(s))p+=1.5;if(/[zxqjy]/.test(s))p+=.6;return p<5.2?1:p<7.5?2:p<9.5?3:4}
 const lv=w=>Math.min(4,w&&w.l?w.l:est(w?w.w:''));
